@@ -1,6 +1,6 @@
 # Unary maps are restrictions of linear maps, k-ary maps are restrictions of homogeneous maps
 
-Lean 4 formalization of the paper `arXiv:2611.29718`.
+Lean 4 formalization of the paper [`arXiv:2611.29718`](https://arxiv.org/abs/2611.29718).
 
 The main theorems are listed in `Axioms.lean`:
 
@@ -8,6 +8,7 @@ The main theorems are listed in `Axioms.lean`:
 - Theorem 2: `homogeneous` in `HomBin/Homogeneous.lean`
 - Theorem 3(a), Corollary 1: `HomBin/Separable.lean`
 - Theorem 3(b): `invInd_not_lowDegree` in `HomBin/Inversion.lean`
+- Theorem 4: `andInd_not_lowDegree`, `andInd_represented` in `HomBin/Arity.lean`
 
 Definitions are in `HomBin/Defs.lean`.
 

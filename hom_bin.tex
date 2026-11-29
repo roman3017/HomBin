@@ -37,13 +37,18 @@ permitting renaming and enlarging of the set of states: the states are embedded 
 and $f$ becomes the restriction of a simple map on $R$. This changes neither the transitions
 between the original states nor what the automaton computes.
 
-This note continues~\cite{finlin} and~\cite{finbin}. In~\cite{finlin} it is shown that every map
-on a finite set is represented by a linear map over some $\Z/m$; this is
-Theorem~\ref{thm:unary} below. In~\cite{finbin} it is shown that this does not extend to binary
-maps: for every $d$ there is a binary map on a finite set that is not represented by a
-polynomial of degree $d$ over any commutative ring. Here we show that every map $S^k\to S$
-is represented by a homogeneous polynomial over some prime field (Theorem~\ref{thm:binary}), and
-that nothing simpler works in general (Theorem~\ref{thm:optimal}).
+Embedding into an arbitrary polynomial is trivial: for a prime $p\ge|S|$ every injective map
+$j\colon S\to\F_p$ works, since every map $\F_p^k\to\F_p$ is a polynomial. We therefore ask for embeddings into polynomials of a restricted form. Every unary map
+embeds into a linear map over some $\Z/m$ (Theorem~\ref{thm:unary}) and into a monomial over some
+prime field (Lemma~\ref{lem:power}). Theorem~\ref{thm:binary} extends the second statement to all
+arities: every map $S^k\to S$ embeds into a homogeneous polynomial over some prime field.
+
+This note continues~\cite{finlin} and~\cite{finbin}. Theorem~\ref{thm:unary} is the main result
+of~\cite{finlin}. In~\cite{finbin} it is shown that for every $d$ some binary map is not represented
+by a polynomial of degree $d$ over any commutative ring; Theorem~\ref{thm:optimal}(b) is from
+there. New here are Theorem~\ref{thm:binary}, the bounds of
+Theorem~\ref{thm:optimal}(a) and Corollary~\ref{cor:degree}, and Theorem~\ref{thm:arity}, which
+shows that the degree must grow with $k$.
 
 Let $S$ be a finite set and $R$ a commutative ring.
 
@@ -57,24 +62,20 @@ S^k \arrow[r,"f"] \arrow[d,hook,"j^k"'] & S \arrow[d,hook,"j"] \\
 R^k \arrow[r,"q"'] & R
 \end{tikzcd}
 \]
-commutes. For $k=1$ the map $f\colon S\to S$ is \emph{unary}, and $j\circ f=q\circ j$. For $k=2$
-the map $f$ is \emph{binary} and we write $f(x,y)$ and $q(u,v)$.
+commutes. For $k=1$ and $k=2$ the map $f$ is \emph{unary} and \emph{binary}, and for binary $f$
+we write $f(x,y)$ and $q(u,v)$.
 \end{definition}
 
 If $f$ has an embedding into $q$, we say that $f$ is \emph{represented} by $q$ over $R$.
 
 \begin{definition}
 A map $q\colon R\to R$ is \emph{linear} if $q(u)=c\,u$ for some $c\in R$. A map
-$q\colon R^2\to R$ is \emph{$r$-separable}, $r\ge 0$, if $q(u,v)=\sum_{k=1}^{r}g_k(u)\,h_k(v)$
-for some maps $g_k,h_k\colon R\to R$. A polynomial in $k$ variables over $R$ is identified with
-the map $R^k\to R$ it defines.
+$q\colon R^2\to R$ is \emph{$r$-separable}, $r\ge 0$, if $q(u,v)=\sum_{i=1}^{r}g_i(u)\,h_i(v)$
+for some maps $g_i,h_i\colon R\to R$.
 \end{definition}
 
-If $j$ is an embedding of $f$ into $q$, then, identifying $S$ with $j(S)\subseteq R$, the map $q$ sends $j(S)^k$ into $j(S)$ and
-agrees there with $f$, so $f$ is the \emph{restriction} of $q$ to $j(S)^k$ and $q$ extends $f$
-to $R^k$. Thus Theorem~\ref{thm:unary} says that every unary map is a restriction of a linear
-map, and Theorem~\ref{thm:binary} that every $k$-ary map is a restriction of a homogeneous
-polynomial map.
+Identifying $S$ with $j(S)\subseteq R$, an embedding of $f$ into $q$ makes $f$ the
+\emph{restriction} of $q$ to $j(S)^k$.
 
 \section{Results}
 
@@ -106,22 +107,26 @@ over $R$ by a polynomial of total degree at most $p-1$.
 \end{enumerate}
 \end{theorem}
 
-Part (b) is~\cite[Theorem~5]{finbin}; we include its proof for completeness. A polynomial of
-total degree at most $d$ is $\sum_{k=0}^{d}u^kq_k(v)$, hence $(d+1)$-separable, so by (a) the
-maps $S_n$ and $E_n$ are not represented by a polynomial of total degree at most $n-3$. Since the
-term $q_0(v)$ does not depend on $u$, the proof of (a) gives one degree more:
+Part (b) is~\cite[Theorem~5]{finbin}; we include its proof for completeness.
 
 \begin{corollary}\label{cor:degree}
 Let $n\ge 2$ and $m\ge 0$. The maps $S_n$ and $E_n$ are not represented over $\Z/m$ by a
 polynomial of total degree at most $n-2$.
 \end{corollary}
 
+For $k\ge 1$ let $A_k\colon(\Z/2)^k\to\Z/2$ be the conjunction $A_k(x)=x_1\cdots x_k$.
+
+\begin{theorem}\label{thm:arity}
+Let $k\ge 1$. For every commutative ring $R$, the map $A_k$ is not represented over $R$ by a
+polynomial of total degree at most $k-1$. Over $\Z$, the map $A_k$ is represented by the
+homogeneous polynomial $u_1\cdots u_k$.
+\end{theorem}
+
 \section{Proof of Theorem~\ref{thm:unary}}
 
 A map $\varphi\colon S\to G$ into an abelian group is \emph{Sidon}~\cite{obryant} if
 $\varphi(x)-\varphi(y)=\varphi(x')-\varphi(y')$ with $x\ne y$ and $x'\ne y'$ implies
-$(x,y)=(x',y')$. A Sidon map is injective: if $\varphi(x)=\varphi(y)$ with $x\ne y$, then
-$\varphi(x)-\varphi(y)=0=\varphi(y)-\varphi(x)$ while $(x,y)\ne(y,x)$.
+$(x,y)=(x',y')$. A Sidon map is injective.
 
 \begin{lemma}\label{lem:pow2}
 Let $i,i',l,l'\ge 0$ with $i\ne i'$ and $l\ne l'$. If $2^i-2^{i'}=2^l-2^{l'}$, then $i=l$ and
@@ -142,7 +147,7 @@ This refines~\cite[Lemma~2.12]{finlin}, which uses the weights $i+1$ in place of
 obtains an injective map; the weights $2^i$ make it Sidon.
 
 \begin{proof}
-If $s\le 1$, take $n=1$, $d=d_0$ and $\varphi=0$. Let $s\ge 2$, identify $S=\{0,\dots,s-1\}$,
+If $s\le 1$, take $n=1$, any $d\ge d_0$ and $\varphi=0$. Let $s\ge 2$, identify $S=\{0,\dots,s-1\}$,
 and let $A$ be the $s\times s$ matrix $A_{ik}=[f(i)=k]$, so that $(Az)_i=z_{f(i)}$. Put
 $\beta_i=2^i$, $\chi(t)=\det(tI-A)\in\Z[t]$ and $w(t)=\operatorname{adj}(tI-A)\,\beta\in\Z[t]^s$.
 From $(tI-A)\operatorname{adj}(tI-A)=\chi(t)I$ we get $Aw=tw-\chi(t)\beta$, that is,
@@ -171,14 +176,12 @@ map $q$ over $\Z/n$.
 \begin{lemma}\label{lem:power}
 For every $f\colon S\to S$ and $d_0\ge 0$ there are a prime $p$, an integer $d\ge d_0$ and an
 embedding $j\colon S\to\F_p^\times$ of $f$ into $q(u)=u^d$ over $\F_p$ such that the ratios
-$j(x)/j(y)$, $x\ne y$, are pairwise distinct, that is, $j(x)j(y')=j(x')j(y)$ with $x\ne y$ and
-$x'\ne y'$ implies $(x,y)=(x',y')$.
+$j(x)/j(y)$, $x\ne y$, are pairwise distinct.
 \end{lemma}
 
 \begin{proof}
 Take $n$, $d$ and $\varphi$ from Lemma~\ref{lem:sidon}, a prime $p\equiv 1\pmod n$~\cite{borevich},
-and $h\in\F_p^\times$ of order $n$, which exists since $\F_p^\times$ is cyclic of order
-$p-1$~\cite{lang}. Put $j(x)=h^{\varphi(x)}$. Then
+and $h\in\F_p^\times$ of order $n$~\cite{lang}. Put $j(x)=h^{\varphi(x)}$. Then
 $j(f(x))=h^{d\,\varphi(x)}=j(x)^d$. Since $k\mapsto h^k$ is injective on $\Z/n$, so is
 $j$, and the ratios $j(x)/j(y)=h^{\varphi(x)-\varphi(y)}$, $x\ne y$, are pairwise
 distinct because $\varphi$ is Sidon.
@@ -247,15 +250,15 @@ Lemma~\ref{lem:lift} the matrix $P$ has rank at most $r$ over some $\F_p$, a con
 \begin{proof}[Proof of (a)]
 Let $f$ be a binary map on an $n$-element set $S$. Since $m=0$ or $m\ge n$, there is an
 injective map $j\colon S\to\Z/m$. For $z\in S$ put
-$g_z(u)=[u=j(z)]$, $h_z(j(y))=j(f(z,y))$ for $y\in S$, and $h_z(v)=0$ for
+$g_z(u)=[u=j(z)]$, $h_z(j(y))=j(f(z,y))$ for $y\in S$, and $h_z(v)$ arbitrary for
 $v\notin j(S)$. Then $j$ is an embedding of $f$ into
 $q(u,v)=\sum_{z\in S}g_z(u)\,h_z(v)$.
 
 If $j$ is an embedding of $S_n$ into $\sum_{k=1}^{n-2}g_k(u)h_k(v)$, then
 Lemma~\ref{lem:criterion} applies with $G_k(x)=g_k(j(x))$, $H_k(y)=h_k(j(y))$, $H_0=0$,
-$r=n-2$, $x_0=0$, $x_i=i$ and $y_l=l-1$ for $1\le i,l\le n-1$, $u=0$ and $w=1$: then $P$ is the
+$r=n-2$, $x_0=0$, $x_i=i+1$ and $y_l=l$ for $0\le i,l\le n-2$, $u=0$ and $w=1$: then $P$ is the
 $(n-1)\times(n-1)$ identity matrix, of rank $n-1>r$ over every $\F_p$, a contradiction. For $E_n$
-use $y_l=l$ instead.
+use $y_l=l+1$ instead.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:degree}]
@@ -298,6 +301,36 @@ $\Phi Q\Phi^{\mathsf T}$ factors through $R^N$ and $N<p-1=|U|$, its determinant 
 $\det F=\pm1$. Taking determinants gives $\delta^{p-1}=0$. The entry $x=y=1$ gives
 $\delta(1-\delta\,e(1,1))=0$; as $\delta\,e(1,1)$ is nilpotent, $1-\delta\,e(1,1)$ is a unit, so
 $\delta=0$, contradicting injectivity.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:arity}}
+
+For $a,b\in R$ and $t\subseteq\{1,\dots,k\}$ let $v^t\in R^k$ have $v^t_l=b$ for $l\in t$ and
+$v^t_l=a$ otherwise, and for $F\colon R^k\to R$ let
+\[
+  \Delta(F)=\sum_{t\subseteq\{1,\dots,k\}}(-1)^{k-|t|}\,F(v^t).
+\]
+
+\begin{lemma}\label{lem:kdiff}
+If $q\in R[u_1,\dots,u_k]$ has coefficients $q_m$, then
+$\Delta(q)=\sum_m q_m\prod_{l=1}^{k}\bigl(b^{m_l}-a^{m_l}\bigr)$. In particular $\Delta(q)=0$ if $q$
+has total degree at most $k-1$.
+\end{lemma}
+
+\begin{proof}
+For a monomial, $\prod_l(b^{m_l}-a^{m_l})$ expands to $\sum_t(-1)^{k-|t|}\prod_l(v^t_l)^{m_l}$. If
+the total degree is at most $k-1$, every monomial misses some variable $u_l$, and its factor
+$b^0-a^0$ is $0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:arity}]
+Let $j$ be an embedding of $A_k$ into $q$ of total degree at most $k-1$, and put $a=j(0)$,
+$b=j(1)$. Then $q(v^t)=j(A_k(x))$ with $x_l=[l\in t]$, so $q(v^t)=a+(b-a)\,[t=\{1,\dots,k\}]$ and
+\[
+  \Delta(q)=a\sum_t(-1)^{k-|t|}+(b-a)=a\,(1-1)^k+(b-a)=b-a .
+\]
+By Lemma~\ref{lem:kdiff}, $\Delta(q)=0$, so $j(1)=j(0)$, contradicting injectivity. Over $\Z$ take
+$j(0)=0$, $j(1)=1$ and $q=u_1\cdots u_k$.
 \end{proof}
 
 \section*{Acknowledgements}

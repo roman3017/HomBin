@@ -10,3 +10,5 @@ open HomBin
 #print axioms shiftInd_not_lowDegree
 #print axioms eqInd_not_lowDegree
 #print axioms invInd_not_lowDegree
+#print axioms andInd_not_lowDegree
+#print axioms andInd_represented
