@@ -12,20 +12,21 @@
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\F}{\mathbb{F}}
-\newcommand{\lean}[1]{\texttt{#1}}
 
 \title{Unary maps are restrictions of linear maps and $k$-ary maps are restrictions of
 homogeneous maps}
 \author{Roman Bacik}
-\date{November 22, 2026}
+\date{November 29, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We study maps on a finite set $S$ under renaming elements of $S$ and extending $S$. We show that
-every unary map is linear and every $k$-ary map is homogeneous with respect to such renamings and
-embeddings.
+We study maps on a finite set $S$ under renaming the elements of $S$ and extending $S$ to a ring.
+We show that every map $S\to S$ is the restriction of a linear map on some $\mathbb{Z}/m$, and
+every map $S^k\to S$ is the restriction of a homogeneous polynomial map over some prime field.
+Nothing simpler works in general: the number of separable terms and the degree cannot be
+bounded, and the degree must grow with $k$.
 \end{abstract}
 
 \section{Introduction}
@@ -38,7 +39,7 @@ and $f$ becomes the restriction of a simple map on $R$. This changes neither the
 between the original states nor what the automaton computes.
 
 Embedding into an arbitrary polynomial is trivial: for a prime $p\ge|S|$ every injective map
-$j\colon S\to\F_p$ works, since every map $\F_p^k\to\F_p$ is a polynomial. We therefore ask for embeddings into polynomials of a restricted form. Every unary map
+$j\colon S\to\F_p$ works, since every map $\F_p^k\to\F_p$ is a polynomial~\cite{lidl}. We therefore ask for embeddings into polynomials of a restricted form. Every unary map
 embeds into a linear map over some $\Z/m$ (Theorem~\ref{thm:unary}) and into a monomial over some
 prime field (Lemma~\ref{lem:power}). Theorem~\ref{thm:binary} extends the second statement to all
 arities: every map $S^k\to S$ embeds into a homogeneous polynomial over some prime field.
@@ -49,6 +50,19 @@ by a polynomial of degree $d$ over any commutative ring; Theorem~\ref{thm:optima
 there. New here are Theorem~\ref{thm:binary}, the bounds of
 Theorem~\ref{thm:optimal}(a) and Corollary~\ref{cor:degree}, and Theorem~\ref{thm:arity}, which
 shows that the degree must grow with $k$.
+
+Polynomial functions on $\Z/m$ go back to Kempner~\cite{kempner}; Theorem~\ref{thm:unary} shows
+that every map on a finite set is the restriction of a linear function on some $\Z/m$. In
+complexity theory a Boolean function is represented by a polynomial with a fixed encoding of the
+inputs and outputs. Over the reals the degree does not depend on which two numbers encode
+\emph{true} and \emph{false}~\cite{nisanszegedy}. Modulo $m$, with the weaker requirement that
+only zero and nonzero outputs are distinguished, the OR of $N$ variables has degree
+$O(N^{1/r})$, where $r$ is the number of distinct prime factors of $m$, while modulo a prime $p$
+it has degree $\lceil N/(p-1)\rceil$~\cite{bbr}. Here both the encoding $j$ and the ring are
+free, but outputs are encoded exactly, and Theorem~\ref{thm:arity} shows that the conjunction of
+$k$ variables still needs degree $k$ over every commutative ring. The number of separable terms
+in Theorem~\ref{thm:optimal}(a) is a rank of the matrix $(j(f(x,y)))_{x,y}$; the rank of such
+matrices bounds deterministic communication complexity~\cite{mehlhornschmidt}.
 
 Let $S$ be a finite set and $R$ a commutative ring.
 
@@ -336,7 +350,9 @@ $j(0)=0$, $j(1)=1$ and $q=u_1\cdots u_k$.
 \section*{Acknowledgements}
 All results are formalized in Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}; the formalization
 is available at~\cite{hombin}.
-The formal verification was carried out with the help of Claude Opus~\cite{claude} and Aristotle~\cite{aristotle}.
+Claude Opus~\cite{claude} and Aristotle~\cite{aristotle} were used for the Lean formalization. 
+The mathematics is the author's,
+and all proofs were checked by the author and formally verified.
 
 \begin{thebibliography}{9}
 \bibitem{finlin}
@@ -354,6 +370,31 @@ rings.
 R.~Bacik.
 \newblock HomBin.
 \newblock \url{https://github.com/roman3017/HomBin}, 2026.
+
+\bibitem{kempner}
+A.~J.~Kempner.
+\newblock Polynomials and their residue systems.
+\newblock \emph{Trans.\ Amer.\ Math.\ Soc.} 22 (1921), 240--266 and 267--288.
+
+\bibitem{lidl}
+R.~Lidl and H.~Niederreiter.
+\newblock \emph{Finite Fields}, 2nd edition.
+\newblock Cambridge University Press, 1997.
+
+\bibitem{nisanszegedy}
+N.~Nisan and M.~Szegedy.
+\newblock On the degree of Boolean functions as real polynomials.
+\newblock \emph{Comput.\ Complexity} 4 (1994), 301--313.
+
+\bibitem{bbr}
+D.~A.~M.~Barrington, R.~Beigel and S.~Rudich.
+\newblock Representing Boolean functions as polynomials modulo composite numbers.
+\newblock \emph{Comput.\ Complexity} 4 (1994), 367--382.
+
+\bibitem{mehlhornschmidt}
+K.~Mehlhorn and E.~M.~Schmidt.
+\newblock Las Vegas is better than determinism in VLSI and distributed computing.
+\newblock In \emph{Proc.\ 14th ACM STOC}, pages 330--337, 1982.
 
 \bibitem{smith}
 A.~R.~Smith~III.
